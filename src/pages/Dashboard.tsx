@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Lock } from "lucide-react";
 import { Button } from "../components/ui/button";
 import HeartLoopControls from "../components/HeartLoopControls";
+import ExperimentControls from "../components/ExperimentControls";
 import ConnectionStatus from "../components/ConnectionStatus";
 import ExperimentStatus from "../components/ExperimentStatus";
 
@@ -42,26 +43,26 @@ export default function Dashboard() {
     <div className="min-h-screen bg-gray-50 flex">
       {/* Sidebar Controls */}
       <HeartLoopControls />
+      <ExperimentControls />
       
       {/* Main Content Area */}
       <div className="flex-1 p-8">
         <div className="max-w-full">
-          {/* Placeholder for charts, video streams, etc. */}
           <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
-            <h1 className="text-2xl font-bold text-gray-900 mb-4">Dashboard</h1>
+            <h1 className="text-2xl font-bold text-gray-900 mb-4">Heart Loop Dashboard</h1>
             <p className="text-gray-600 mb-6">
-              This is the main content area where you can add charts, video streams, and other dashboard components.
+              Real-time monitoring and control of the soft robotic heart simulation.
             </p>
             
-            {/* Example placeholder content */}
+            {/* Charts and visualization area */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <div className="bg-gray-50 rounded-lg p-6 border-2 border-dashed border-gray-300">
-                <h3 className="text-lg font-semibold text-gray-700 mb-2">Chart Area 1</h3>
-                <p className="text-gray-500">Real-time heart data visualization</p>
+                <h3 className="text-lg font-semibold text-gray-700 mb-2">Pressure Monitoring</h3>
+                <p className="text-gray-500">Real-time pressure data visualization</p>
               </div>
               <div className="bg-gray-50 rounded-lg p-6 border-2 border-dashed border-gray-300">
-                <h3 className="text-lg font-semibold text-gray-700 mb-2">Chart Area 2</h3>
-                <p className="text-gray-500">Circulation metrics</p>
+                <h3 className="text-lg font-semibold text-gray-700 mb-2">Flow Rates</h3>
+                <p className="text-gray-500">Cardiac output metrics</p>
               </div>
               <div className="bg-gray-50 rounded-lg p-6 border-2 border-dashed border-gray-300 lg:col-span-2">
                 <h3 className="text-lg font-semibold text-gray-700 mb-2">Video Stream</h3>
