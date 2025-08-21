@@ -2,6 +2,7 @@ import { useConvexAuth } from "convex/react";
 import { useNavigate } from "react-router-dom";
 import { Lock } from "lucide-react";
 import { Button } from "../components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "../components/ui/tabs";
 import HeartLoopControls from "../components/HeartLoopControls";
 import ExperimentControls from "../components/ExperimentControls";
 import ConnectionStatus from "../components/ConnectionStatus";
@@ -49,21 +50,37 @@ export default function Dashboard() {
       
       {/* Main Content Area */}
       <div className="flex-1 p-4 overflow-y-auto">
-        <div className="space-y-6">
-          <TimeSeriesPlots />
+        <Tabs defaultValue="timeseries" className="w-full">
+          <TabsList className="grid w-full grid-cols-3">
+            <TabsTrigger value="timeseries">Time Series</TabsTrigger>
+            <TabsTrigger value="streams">Video Streams</TabsTrigger>
+            <TabsTrigger value="experiments">Experiments</TabsTrigger>
+          </TabsList>
           
-          {/* Video Streams */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <VideoStream
-              title="Heart Stream"
-              streamUrl="http://localhost:8080/video/heart_camera"
-            />
-            <VideoStream
-              title="Loop Stream"
-              streamUrl="http://localhost:8080/video/setup_camera"
-            />
-          </div>
-        </div>
+          <TabsContent value="timeseries" className="space-y-6">
+            <TimeSeriesPlots />
+          </TabsContent>
+          
+          <TabsContent value="streams" className="space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <VideoStream
+                title="Heart Stream"
+                streamUrl="http://localhost:8080/video/heart_camera"
+              />
+              <VideoStream
+                title="Loop Stream"
+                streamUrl="http://localhost:8080/video/setup_camera"
+              />
+            </div>
+          </TabsContent>
+          
+          <TabsContent value="experiments" className="space-y-6">
+            <div className="text-center p-8">
+              <h3 className="text-lg font-semibold text-gray-700 mb-2">Experiment Management</h3>
+              <p className="text-gray-500">Experiment controls and monitoring will be displayed here.</p>
+            </div>
+          </TabsContent>
+        </Tabs>
       </div>
       
       {/* Floating Status Components */}
