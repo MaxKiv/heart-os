@@ -1,4 +1,10 @@
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "./card";
 
 /**
  * Represents a single data point in the chart
@@ -64,10 +70,11 @@ export default function Chart({
   };
   
   return (
-    <div className={`bg-white rounded-lg p-6 border border-gray-200 shadow-sm ${className}`}>
-      <h3 className="text-lg font-semibold text-gray-700 mb-4">{title}</h3>
-      
-      <div className="h-64">
+    <Card className={`h-full ${className}`}>
+      <CardHeader>
+        <CardTitle>{title}</CardTitle>
+      </CardHeader>
+      <CardContent className="h-64">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={data}>
             <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
@@ -115,7 +122,7 @@ export default function Chart({
             ))}
           </LineChart>
         </ResponsiveContainer>
-      </div>
-    </div>
+      </CardContent>
+    </Card>
   );
 }

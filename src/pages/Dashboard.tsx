@@ -7,7 +7,7 @@ import ExperimentControls from "../components/ExperimentControls";
 import ConnectionStatus from "../components/ConnectionStatus";
 import ExperimentStatus from "../components/ExperimentStatus";
 import TimeSeriesPlots from "../components/Timeseries";
-import VideoStream from "../components/Video";
+import VideoStream from "../components/ui/Video";
 
 export default function Dashboard() {
   const { isLoading, isAuthenticated } = useConvexAuth();
