@@ -19,7 +19,7 @@ interface HeartControlParams {
 
 export default function HeartLoopControls() {
   // Sidebar state
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
 
   // State for loop control parameters
   const [loopParams, setLoopParams] = useState<LoopControlParams>({

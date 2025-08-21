@@ -6,6 +6,7 @@ import HeartLoopControls from "../components/HeartLoopControls";
 import ExperimentControls from "../components/ExperimentControls";
 import ConnectionStatus from "../components/ConnectionStatus";
 import ExperimentStatus from "../components/ExperimentStatus";
+import RealtimeChart from "../components/RealtimeChart";
 
 export default function Dashboard() {
   const { isLoading, isAuthenticated } = useConvexAuth();
@@ -40,36 +41,41 @@ export default function Dashboard() {
       </div>
     </div>
   ) : (
-    <div className="min-h-screen bg-gray-50 flex">
+    <div className="h-screen bg-gray-50 flex pt-16">
       {/* Sidebar Controls */}
       <HeartLoopControls />
       <ExperimentControls />
       
       {/* Main Content Area */}
-      <div className="flex-1 p-8">
-        <div className="max-w-full">
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
-            <h1 className="text-2xl font-bold text-gray-900 mb-4">Heart Loop Dashboard</h1>
-            <p className="text-gray-600 mb-6">
-              Real-time monitoring and control of the soft robotic heart simulation.
-            </p>
-            
-            {/* Charts and visualization area */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="bg-gray-50 rounded-lg p-6 border-2 border-dashed border-gray-300">
-                <h3 className="text-lg font-semibold text-gray-700 mb-2">Pressure Monitoring</h3>
-                <p className="text-gray-500">Real-time pressure data visualization</p>
-              </div>
-              <div className="bg-gray-50 rounded-lg p-6 border-2 border-dashed border-gray-300">
-                <h3 className="text-lg font-semibold text-gray-700 mb-2">Flow Rates</h3>
-                <p className="text-gray-500">Cardiac output metrics</p>
-              </div>
-              <div className="bg-gray-50 rounded-lg p-6 border-2 border-dashed border-gray-300 lg:col-span-2">
-                <h3 className="text-lg font-semibold text-gray-700 mb-2">Video Stream</h3>
-                <p className="text-gray-500">Live heart simulation video feed</p>
-              </div>
-            </div>
-          </div>
+      <div className="flex-1 p-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <RealtimeChart
+            title="Preload Pressures"
+            leftLabel="Left Preload"
+            rightLabel="Right Preload"
+            yAxisLabel="Pressure (mmHg)"
+            dataType="preload"
+            leftColor="#ef4444"
+            rightColor="#3b82f6"
+          />
+          <RealtimeChart
+            title="Afterload Pressures"
+            leftLabel="Left Afterload"
+            rightLabel="Right Afterload"
+            yAxisLabel="Pressure (mmHg)"
+            dataType="afterload"
+            leftColor="#f97316"
+            rightColor="#06b6d4"
+          />
+          <RealtimeChart
+            title="Cardiac Output Flows"
+            leftLabel="Left Output"
+            rightLabel="Right Output"
+            yAxisLabel="Flow Rate (L/s)"
+            dataType="flow"
+            leftColor="#10b981"
+            rightColor="#8b5cf6"
+          />
         </div>
       </div>
       

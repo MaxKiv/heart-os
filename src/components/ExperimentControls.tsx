@@ -2,7 +2,7 @@ import { useState, useCallback } from 'react';
 import { Label } from './ui/label';
 import { Input } from './ui/input';
 import { Button } from './ui/button';
-import { Play, Square, Activity, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Play, Square, FlaskConical, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface ExperimentData {
   name: string;
@@ -19,7 +19,7 @@ interface ExperimentResponse {
 
 export default function ExperimentControls() {
   // Sidebar state
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
 
   // Form state for new experiments
   const [experimentData, setExperimentData] = useState<ExperimentData>({
@@ -123,7 +123,7 @@ export default function ExperimentControls() {
         <div className="p-4 space-y-6 overflow-y-auto h-full pb-20">
           {/* Header */}
           <div className="flex items-center space-x-2">
-            <Activity className="h-5 w-5 text-green-600" />
+            <FlaskConical className="h-5 w-5 text-green-600" />
             <h3 className="text-sm font-medium text-green-600 uppercase tracking-wide">Experiment</h3>
           </div>
 
