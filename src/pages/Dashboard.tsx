@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Lock } from "lucide-react";
 import { Button } from "../components/ui/button";
 import HeartLoopControls from "../components/Controls";
+import ConnectionStatus from "../components/Status";
 
 export default function Dashboard() {
   const { isLoading, isAuthenticated } = useConvexAuth();
@@ -69,6 +70,9 @@ export default function Dashboard() {
           </div>
         </div>
       </div>
+      
+      {/* Floating Connection Status */}
+      <ConnectionStatus />
     </div>
   );
 }

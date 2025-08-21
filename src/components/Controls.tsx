@@ -37,12 +37,12 @@ export default function HeartLoopControls() {
   });
 
   // API base URL
-  const API_BASE = 'http://localhost:8080';
+  const SERVER_URL = import.meta.env.VITE_SERVER_URL;
 
   // Send loop control parameters
   const updateLoopControl = useCallback(async (params: LoopControlParams) => {
     try {
-      const response = await fetch(`${API_BASE}/control/loop`, {
+      const response = await fetch(`${SERVER_URL}/control/loop`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(params),
@@ -57,7 +57,7 @@ export default function HeartLoopControls() {
   // Send heart control parameters
   const updateHeartControl = useCallback(async (params: HeartControlParams) => {
     try {
-      const response = await fetch(`${API_BASE}/control/heart`, {
+      const response = await fetch(`${SERVER_URL}/control/heart`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(params),
