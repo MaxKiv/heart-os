@@ -6,7 +6,8 @@ import HeartLoopControls from "../components/HeartLoopControls";
 import ExperimentControls from "../components/ExperimentControls";
 import ConnectionStatus from "../components/ConnectionStatus";
 import ExperimentStatus from "../components/ExperimentStatus";
-import TimeSeriesPlots from "../components/TimeSeries";
+import TimeSeriesPlots from "../components/Timeseries";
+import VideoStream from "../components/Video";
 
 export default function Dashboard() {
   const { isLoading, isAuthenticated } = useConvexAuth();
@@ -47,8 +48,22 @@ export default function Dashboard() {
       <ExperimentControls />
       
       {/* Main Content Area */}
-      <div className="flex-1 p-4">
-        <TimeSeriesPlots />
+      <div className="flex-1 p-4 overflow-y-auto">
+        <div className="space-y-6">
+          <TimeSeriesPlots />
+          
+          {/* Video Streams */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <VideoStream
+              title="Heart Stream"
+              streamUrl="http://localhost:8080/video/heart_camera"
+            />
+            <VideoStream
+              title="Loop Stream"
+              streamUrl="http://localhost:8080/video/setup_camera"
+            />
+          </div>
+        </div>
       </div>
       
       {/* Floating Status Components */}
