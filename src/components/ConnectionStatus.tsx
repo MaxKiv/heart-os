@@ -66,9 +66,14 @@ export default function ConnectionStatus({
 
   return (
     <div className="fixed bottom-4 right-4 z-50">
-      <Badge className={`${config.className} shadow-lg`}>
-        {config.text}
-      </Badge>
+      <div className="bg-white rounded-lg shadow-lg border border-gray-200 p-3 min-w-[200px]">
+        <div className="flex items-center justify-between">
+          <span className="text-sm font-medium text-gray-700">Connection</span>
+          <Badge className={`${config.className} shadow-sm text-xs`}>
+            {config.text}
+          </Badge>
+        </div>
+      </div>
     </div>
   );
 }
