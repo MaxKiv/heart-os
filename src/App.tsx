@@ -4,7 +4,6 @@ import PublicLayout from "./layouts/PublicLayout";
 import Auth from "./pages/Auth";
 import Reset from "./pages/Reset";
 import Dashboard from "./pages/Dashboard";
-import DashboardDemo from "./pages/DashboardDemo";
 
 function App() {
   return (
@@ -12,7 +11,6 @@ function App() {
       <Routes>
         <Route element={<PublicLayout />}>
           <Route path="/" element={<Dashboard />} />
-          <Route path="/demo" element={<DashboardDemo />} />
         </Route>
 
         <Route element={<AuthLayout />}>
