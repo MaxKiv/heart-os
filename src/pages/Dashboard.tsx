@@ -6,7 +6,7 @@ import HeartLoopControls from "../components/HeartLoopControls";
 import ExperimentControls from "../components/ExperimentControls";
 import ConnectionStatus from "../components/ConnectionStatus";
 import ExperimentStatus from "../components/ExperimentStatus";
-import RealtimeChart from "../components/RealtimeChart";
+import TimeSeriesPlots from "../components/TimeSeries";
 
 export default function Dashboard() {
   const { isLoading, isAuthenticated } = useConvexAuth();
@@ -48,35 +48,7 @@ export default function Dashboard() {
       
       {/* Main Content Area */}
       <div className="flex-1 p-4">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <RealtimeChart
-            title="Preload Pressures"
-            leftLabel="Left Preload"
-            rightLabel="Right Preload"
-            yAxisLabel="Pressure (mmHg)"
-            dataType="preload"
-            leftColor="#ef4444"
-            rightColor="#3b82f6"
-          />
-          <RealtimeChart
-            title="Afterload Pressures"
-            leftLabel="Left Afterload"
-            rightLabel="Right Afterload"
-            yAxisLabel="Pressure (mmHg)"
-            dataType="afterload"
-            leftColor="#f97316"
-            rightColor="#06b6d4"
-          />
-          <RealtimeChart
-            title="Cardiac Output Flows"
-            leftLabel="Left Output"
-            rightLabel="Right Output"
-            yAxisLabel="Flow Rate (L/s)"
-            dataType="flow"
-            leftColor="#10b981"
-            rightColor="#8b5cf6"
-          />
-        </div>
+        <TimeSeriesPlots />
       </div>
       
       {/* Floating Status Components */}
