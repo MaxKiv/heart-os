@@ -9,6 +9,7 @@ import ConnectionStatus from "../components/ConnectionStatus";
 import ExperimentStatus from "../components/ExperimentStatus";
 import TimeSeriesPlots from "../components/Timeseries";
 import VideoStream from "../components/ui/Video";
+import ExperimentManager from "../components/ExperimentManager";
 
 export default function Dashboard() {
   const { isLoading, isAuthenticated } = useConvexAuth();
@@ -75,10 +76,7 @@ export default function Dashboard() {
           </TabsContent>
           
           <TabsContent value="experiments" className="space-y-6">
-            <div className="text-center p-8">
-              <h3 className="text-lg font-semibold text-gray-700 mb-2">Experiment Management</h3>
-              <p className="text-gray-500">Experiment controls and monitoring will be displayed here.</p>
-            </div>
+            <ExperimentManager />
           </TabsContent>
         </Tabs>
       </div>

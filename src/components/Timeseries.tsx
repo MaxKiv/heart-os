@@ -1,9 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import Chart, { ChartDataPoint, DataSeries } from './ui/Chart';
 
-/**
- * Raw measurement data structure from the backend API
- */
 interface MeasurementData {
   left_afterload_pressure_mmHg: number;
   right_afterload_pressure_mmHg: number;
@@ -29,9 +26,6 @@ interface MeasurementData {
   timestamp: number;
 }
 
-/**
- * Configuration for each chart including data extraction logic
- */
 interface ChartConfig {
   title: string;
   yAxisLabel: string;
@@ -39,12 +33,6 @@ interface ChartConfig {
   extractData: (data: MeasurementData) => Record<string, number>;
 }
 
-
-/**
- * TimeSeriesPlots component that orchestrates multiple real-time charts.
- * This component handles data polling from the backend and manages state
- * for multiple chart instances using the generic Chart component.
- */
 
 export default function TimeSeriesPlots() {
   const [chartData, setChartData] = useState<Record<string, ChartDataPoint[]>>({});

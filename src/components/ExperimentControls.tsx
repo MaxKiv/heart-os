@@ -12,6 +12,7 @@ interface ExperimentData {
 interface ExperimentResponse {
   experiment_id: string;
   experiment_name: string;
+  description?: string;
   table_name: string;
   start_time: string;
   status: string;
@@ -176,6 +177,13 @@ export default function ExperimentControls() {
                     <span className="font-medium text-gray-700">Name:</span>
                     <div className="text-green-800 break-words">{currentExperiment.experiment_name}</div>
                   </div>
+                  
+                  {currentExperiment.description && (
+                    <div>
+                      <span className="font-medium text-gray-700">Description:</span>
+                      <div className="text-green-800 break-words italic">{currentExperiment.description}</div>
+                    </div>
+                  )}
                   
                   <div>
                     <span className="font-medium text-gray-700">ID:</span>
