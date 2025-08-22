@@ -15,7 +15,6 @@ interface Experiment {
 
 interface ExperimentListResponse {
   experiments: Experiment[];
-  total_count: number;
 }
 
 export default function ExperimentManager() {
@@ -184,7 +183,7 @@ export default function ExperimentManager() {
           <div className="space-y-4">
             {experiments.map((experiment) => (
               <Card key={experiment.table_name} className="border border-gray-200">
-                <CardContent className="p-4">
+                <CardContent>
                   <div className="flex items-center justify-between">
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-2">

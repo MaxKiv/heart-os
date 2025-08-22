@@ -61,8 +61,8 @@ export default function TimeSeriesPlots() {
       })
     },
     {
-      title: "Cardiac Output Flows",
-      yAxisLabel: "Flow Rate (L/s)",
+      title: "Flows",
+      yAxisLabel: "Flow (L/s)",
       series: [
         { key: "leftOutput", label: "Left Output", color: "#10b981" },
         { key: "rightOutput", label: "Right Output", color: "#8b5cf6" }
@@ -70,6 +70,16 @@ export default function TimeSeriesPlots() {
       extractData: (data: MeasurementData) => ({
         leftOutput: data.left_flow,
         rightOutput: data.right_flow
+      })
+    },
+    {
+      title: "Cardiac Output",
+      yAxisLabel: "No idea (xyz)",
+      series: [
+        { key: "output", label: "Cardiac Output", color: "#da4646ff" },
+      ],
+      extractData: (data: MeasurementData) => ({
+        output: data.left_flow + data.right_flow
       })
     }
   ];
