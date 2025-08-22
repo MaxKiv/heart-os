@@ -2,12 +2,12 @@ import { useState, useEffect, useRef } from 'react';
 import Chart, { ChartDataPoint, DataSeries } from './ui/Chart';
 
 interface MeasurementData {
-  left_afterload_pressure_mmHg: number;
-  right_afterload_pressure_mmHg: number;
-  left_preload_pressure_mmHg: number;
-  right_preload_pressure_mmHg: number;
-  left_cardiac_output_L_per_s: number;
-  right_cardiac_output_L_per_s: number;
+  left_afterload_pressure: number;
+  right_afterload_pressure: number;
+  left_preload_pressure: number;
+  right_preload_pressure: number;
+  left_flow: number;
+  right_flow: number;
   heart_rate: number;
   pressure: number;
   systole_ratio: number;
@@ -15,14 +15,6 @@ interface MeasurementData {
   pulmonary_resistance: number;
   left_afterload_compliance: number;
   right_afterload_compliance: number;
-  simulation_time: number;
-  experiment: {
-    is_running: boolean;
-    experiment_id: string | null;
-    experiment_name: string | null;
-    table_name: string | null;
-    duration_seconds: number;
-  };
   timestamp: number;
 }
 
@@ -52,8 +44,8 @@ export default function TimeSeriesPlots() {
         { key: "rightPreload", label: "Right Preload", color: "#3b82f6" }
       ],
       extractData: (data: MeasurementData) => ({
-        leftPreload: data.left_preload_pressure_mmHg,
-        rightPreload: data.right_preload_pressure_mmHg
+        leftPreload: data.left_preload_pressure,
+        rightPreload: data.right_preload_pressure
       })
     },
     {
@@ -64,8 +56,8 @@ export default function TimeSeriesPlots() {
         { key: "rightAfterload", label: "Right Afterload", color: "#06b6d4" }
       ],
       extractData: (data: MeasurementData) => ({
-        leftAfterload: data.left_afterload_pressure_mmHg,
-        rightAfterload: data.right_afterload_pressure_mmHg
+        leftAfterload: data.left_afterload_pressure,
+        rightAfterload: data.right_afterload_pressure
       })
     },
     {
@@ -76,8 +68,8 @@ export default function TimeSeriesPlots() {
         { key: "rightOutput", label: "Right Output", color: "#8b5cf6" }
       ],
       extractData: (data: MeasurementData) => ({
-        leftOutput: data.left_cardiac_output_L_per_s,
-        rightOutput: data.right_cardiac_output_L_per_s
+        leftOutput: data.left_flow,
+        rightOutput: data.right_flow
       })
     }
   ];
@@ -90,7 +82,7 @@ export default function TimeSeriesPlots() {
       }
       
       const measurementData: MeasurementData = await response.json();
-      const timeValue = measurementData.simulation_time;
+      const timeValue = measurementData.timestamp;
 
       // Update data for all charts
       setChartData(prev => {

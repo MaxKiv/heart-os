@@ -9,15 +9,6 @@ interface ExperimentData {
   description: string;
 }
 
-interface ExperimentResponse {
-  experiment_id: string;
-  experiment_name: string;
-  description?: string;
-  table_name: string;
-  start_time: string;
-  status: string;
-}
-
 export default function ExperimentControls() {
   // Sidebar state
   const [isOpen, setIsOpen] = useState(false);
@@ -31,7 +22,6 @@ export default function ExperimentControls() {
   // UI state
   const [isLoading, setIsLoading] = useState(false);
   const [isExperimentRunning, setIsExperimentRunning] = useState(false);
-  const [currentExperiment, setCurrentExperiment] = useState<ExperimentResponse | null>(null);
 
   // API base URL
   const SERVER_URL = import.meta.env.VITE_SERVER_URL;
@@ -52,10 +42,7 @@ export default function ExperimentControls() {
           throw new Error(errorData.detail || 'Failed to stop experiment');
         }
 
-        console.log('Experiment stopped:');
-        
         setIsExperimentRunning(false);
-        setCurrentExperiment(null);
       } catch (error) {
         console.error('Error stopping experiment:', error);
       } finally {
@@ -83,13 +70,9 @@ export default function ExperimentControls() {
           throw new Error(errorData.detail || 'Failed to start experiment');
         }
 
-        const result: ExperimentResponse = await response.json();
-        console.log('Experiment started:', result);
-        
         // Clear form and update state
         setExperimentData({ name: '', description: '' });
         setIsExperimentRunning(true);
-        setCurrentExperiment(result);
       } catch (error) {
         console.error('Error starting experiment:', error);
       } finally {
@@ -162,47 +145,6 @@ export default function ExperimentControls() {
                   />
                 </div>
               </>
-            )}
-
-            {/* Current Experiment Info */}
-            {isExperimentRunning && currentExperiment && (
-              <div className="bg-green-50 border border-green-200 rounded-lg p-4 space-y-3">
-                <div className="flex items-center space-x-2">
-                  <div className="h-2 w-2 bg-green-600 rounded-full animate-pulse"></div>
-                  <span className="text-sm font-medium text-green-800">Started Experiment</span>
-                </div>
-                
-                <div className="space-y-2 text-sm">
-                  <div>
-                    <span className="font-medium text-gray-700">Name:</span>
-                    <div className="text-green-800 break-words">{currentExperiment.experiment_name}</div>
-                  </div>
-                  
-                  {currentExperiment.description && (
-                    <div>
-                      <span className="font-medium text-gray-700">Description:</span>
-                      <div className="text-green-800 break-words italic">{currentExperiment.description}</div>
-                    </div>
-                  )}
-                  
-                  <div>
-                    <span className="font-medium text-gray-700">ID:</span>
-                    <div className="text-green-800 font-mono text-xs break-all">{currentExperiment.experiment_id}</div>
-                  </div>
-                  
-                  <div>
-                    <span className="font-medium text-gray-700">Table:</span>
-                    <div className="text-green-800 font-mono text-xs break-all">{currentExperiment.table_name}</div>
-                  </div>
-                  
-                  <div>
-                    <span className="font-medium text-gray-700">Started:</span>
-                    <div className="text-green-800 text-xs">
-                      {new Date(currentExperiment.start_time).toLocaleString()}
-                    </div>
-                  </div>
-                </div>
-              </div>
             )}
 
             <Button
