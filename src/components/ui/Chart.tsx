@@ -6,26 +6,17 @@ import {
   CardTitle,
 } from "./card";
 
-/**
- * Represents a single data point in the chart
- */
 export interface ChartDataPoint {
   time: number;
   [key: string]: number;
 }
 
-/**
- * Configuration for a data series (line) in the chart
- */
 export interface DataSeries {
-  key: string;    // The key in ChartDataPoint that contains the values for this series
-  label: string;  // Display name for this series
-  color: string;  // Hex color for the line
+  key: string;
+  label: string;
+  color: string;
 }
 
-/**
- * Props for the generic Chart component
- */
 export interface ChartProps {
   title: string;
   data: ChartDataPoint[];
@@ -34,11 +25,6 @@ export interface ChartProps {
   className?: string;
 }
 
-/**
- * Generic chart component that can display multiple data series over time.
- * This component is designed to be reusable for any time-series data.
- */
-
 export default function Chart({
   title,
   data,
@@ -46,7 +32,7 @@ export default function Chart({
   yAxisLabel,
   className = ""
 }: ChartProps) {
-  // Generate sparse X-axis ticks (every 5 seconds)
+
   const generateXAxisTicks = () => {
     if (data.length === 0) return [0, 5, 10];
     
@@ -54,14 +40,12 @@ export default function Chart({
     const maxTime = Math.max(...data.map(d => d.time));
     const ticks = [];
     
-    // Start from the first multiple of 5 at or after minTime
     const startTick = Math.ceil(minTime / 5) * 5;
     
     for (let tick = startTick; tick <= maxTime; tick += 5) {
       ticks.push(tick);
     }
     
-    // Ensure we have at least 2 ticks
     if (ticks.length < 2) {
       ticks.push(Math.floor(minTime), Math.ceil(maxTime));
     }

@@ -107,18 +107,10 @@ export default function TimeSeriesPlots() {
             ...extractedData
           };
 
-          // Get existing data for this chart
           const existingData = newChartData[chartKey] || [];
-
-          // Check if simulation time went backwards (indicating a reset)
-          if (existingData.length > 0 && dataPoint.time < existingData[existingData.length - 1].time) {
-            // Reset the chart with just the new data point
-            newChartData[chartKey] = [dataPoint];
-          } else {
-            const newData = [...existingData, dataPoint];
-            const trimmedData = newData.slice(-MAX_DATA_POINTS);
-            newChartData[chartKey] = trimmedData;
-          }
+          const newData = [...existingData, dataPoint];
+          const trimmedData = newData.slice(-MAX_DATA_POINTS);
+          newChartData[chartKey] = trimmedData;
         });
 
         return newChartData;
