@@ -2,12 +2,12 @@ import { useState, useEffect, useRef } from 'react';
 import Chart, { ChartDataPoint, DataSeries } from './ui/Chart';
 
 interface MeasurementData {
-  left_afterload_pressure: number;
-  right_afterload_pressure: number;
-  left_preload_pressure: number;
-  right_preload_pressure: number;
-  left_flow: number;
-  right_flow: number;
+  left_preload_pressure_mmhg: number;
+  right_afterload_pressure_mmhg: number;
+  left_afterload_pressure_mmhg: number;
+  right_preload_pressure_mmhg: number;
+  systemic_flow_l_per_min: number;
+  pulmonary_flow_l_per_min: number;
   heart_rate: number;
   pressure: number;
   systole_ratio: number;
@@ -15,7 +15,7 @@ interface MeasurementData {
   pulmonary_resistance: number;
   left_afterload_compliance: number;
   right_afterload_compliance: number;
-  timestamp: number;
+  time: number;
 }
 
 interface ChartConfig {
@@ -29,9 +29,10 @@ interface ChartConfig {
 export default function TimeSeriesPlots() {
   const [chartData, setChartData] = useState<Record<string, ChartDataPoint[]>>({});
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const t0Ref = useRef<number | null>(null);
 
   const SERVER_URL = import.meta.env.VITE_SERVER_URL;
-  const POLL_INTERVAL = 50; // 50ms for smooth updates
+  const POLL_INTERVAL = 100; // 100ms for smooth updates
   const MAX_DATA_POINTS = 200; // Keep last 200 points for performance
 
   // Define chart configurations
@@ -44,8 +45,8 @@ export default function TimeSeriesPlots() {
         { key: "rightPreload", label: "Right Preload", color: "#3b82f6" }
       ],
       extractData: (data: MeasurementData) => ({
-        leftPreload: data.left_preload_pressure,
-        rightPreload: data.right_preload_pressure
+        leftPreload: data.left_preload_pressure_mmhg,
+        rightPreload: data.right_preload_pressure_mmhg
       })
     },
     {
@@ -56,8 +57,8 @@ export default function TimeSeriesPlots() {
         { key: "rightAfterload", label: "Right Afterload", color: "#06b6d4" }
       ],
       extractData: (data: MeasurementData) => ({
-        leftAfterload: data.left_afterload_pressure,
-        rightAfterload: data.right_afterload_pressure
+        leftAfterload: data.left_afterload_pressure_mmhg,
+        rightAfterload: data.right_afterload_pressure_mmhg
       })
     },
     {
@@ -68,8 +69,8 @@ export default function TimeSeriesPlots() {
         { key: "rightOutput", label: "Right Output", color: "#8b5cf6" }
       ],
       extractData: (data: MeasurementData) => ({
-        leftOutput: data.left_flow,
-        rightOutput: data.right_flow
+        leftOutput: data.systemic_flow_l_per_min,
+        rightOutput: data.pulmonary_flow_l_per_min
       })
     },
     {
@@ -79,7 +80,7 @@ export default function TimeSeriesPlots() {
         { key: "output", label: "Cardiac Output", color: "#da4646ff" },
       ],
       extractData: (data: MeasurementData) => ({
-        output: data.left_flow + data.right_flow
+        output: data.systemic_flow_l_per_min + data.pulmonary_flow_l_per_min
       })
     }
   ];
@@ -92,7 +93,14 @@ export default function TimeSeriesPlots() {
       }
       
       const measurementData: MeasurementData = await response.json();
-      const timeValue = measurementData.timestamp;
+
+      const t_ns = measurementData.time;
+      if (t0Ref.current === null || t_ns < t0Ref.current) {
+        t0Ref.current = t_ns;
+        setChartData({});
+      }
+
+      const t_rel_s = (t_ns - (t0Ref.current ?? t_ns)) / 1e9;
 
       // Update data for all charts
       setChartData(prev => {
@@ -103,7 +111,7 @@ export default function TimeSeriesPlots() {
           const extractedData = config.extractData(measurementData);
           
           const dataPoint: ChartDataPoint = {
-            time: timeValue,
+            time: t_rel_s,
             ...extractedData
           };
 
