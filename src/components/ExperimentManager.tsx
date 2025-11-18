@@ -23,11 +23,14 @@ export default function ExperimentManager() {
   const [error, setError] = useState<string | null>(null);
   const [downloading, setDownloading] = useState<string | null>(null);
 
+  // API base URL
+  const SERVER_URL = import.meta.env.VITE_SERVER_URL;
+
   const fetchExperiments = async () => {
     try {
       setLoading(true);
       setError(null);
-      const response = await fetch("http://localhost:8080/experiment/list");
+      const response = await fetch(`${SERVER_URL}/experiment/list`);
       
       if (!response.ok) {
         throw new Error(`Failed to fetch experiments: ${response.status} ${response.statusText}`);
@@ -46,7 +49,7 @@ export default function ExperimentManager() {
   const downloadExperiment = async (tableName: string) => {
     try {
       setDownloading(tableName);
-      const response = await fetch(`http://localhost:8080/experiment/download/${tableName}`);
+      const response = await fetch(`${SERVER_URL}/experiment/download/${tableName}`);
       
       if (!response.ok) {
         throw new Error(`Failed to download experiment: ${response.status} ${response.statusText}`);
