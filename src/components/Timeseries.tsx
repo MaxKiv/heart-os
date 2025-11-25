@@ -2,10 +2,10 @@ import { useState, useEffect, useRef } from 'react';
 import Chart, { ChartDataPoint, DataSeries } from './ui/Chart';
 
 interface MeasurementData {
-  left_preload_pressure_mmhg: number;
-  right_afterload_pressure_mmhg: number;
-  left_afterload_pressure_mmhg: number;
-  right_preload_pressure_mmhg: number;
+  systemic_preload_pressure_mmhg: number;
+  pulmonary_afterload_pressure_mmhg: number;
+  systemic_afterload_pressure_mmhg: number;
+  pulmonary_preload_pressure_mmhg: number;
   systemic_flow_l_per_min: number;
   pulmonary_flow_l_per_min: number;
   heart_rate: number;
@@ -13,8 +13,8 @@ interface MeasurementData {
   systole_ratio: number;
   systemic_resistance: number;
   pulmonary_resistance: number;
-  left_afterload_compliance: number;
-  right_afterload_compliance: number;
+  systemic_afterload_compliance: number;
+  pulmonary_afterload_compliance: number;
   time: number;
 }
 
@@ -41,36 +41,36 @@ export default function TimeSeriesPlots() {
       title: "Preload Pressures",
       yAxisLabel: "Pressure (mmHg)",
       series: [
-        { key: "leftPreload", label: "Left Preload", color: "#ef4444" },
-        { key: "rightPreload", label: "Right Preload", color: "#3b82f6" }
+        { key: "systemicPreload", label: "Systemic Preload", color: "#ef4444" },
+        { key: "pulmonaryPreload", label: "Pulmonary Preload", color: "#3b82f6" }
       ],
       extractData: (data: MeasurementData) => ({
-        leftPreload: data.left_preload_pressure_mmhg,
-        rightPreload: data.right_preload_pressure_mmhg
+        systemicPreload: data.systemic_preload_pressure_mmhg,
+        pulmonaryPreload: data.pulmonary_preload_pressure_mmhg
       })
     },
     {
       title: "Afterload Pressures",
       yAxisLabel: "Pressure (mmHg)",
       series: [
-        { key: "leftAfterload", label: "Left Afterload", color: "#f97316" },
-        { key: "rightAfterload", label: "Right Afterload", color: "#06b6d4" }
+        { key: "systemicAfterload", label: "Systemic Afterload", color: "#f97316" },
+        { key: "pulmonaryAfterload", label: "Pulmonary Afterload", color: "#06b6d4" }
       ],
       extractData: (data: MeasurementData) => ({
-        leftAfterload: data.left_afterload_pressure_mmhg,
-        rightAfterload: data.right_afterload_pressure_mmhg
+        systemicAfterload: data.systemic_afterload_pressure_mmhg,
+        pulmonaryAfterload: data.pulmonary_afterload_pressure_mmhg
       })
     },
     {
       title: "Flows",
       yAxisLabel: "Flow (L/s)",
       series: [
-        { key: "leftOutput", label: "Left Output", color: "#10b981" },
-        { key: "rightOutput", label: "Right Output", color: "#8b5cf6" }
+        { key: "systemicFlow", label: "Systemic Flow", color: "#10b981" },
+        { key: "pulmonaryFlow", label: "Pulmonary Flow", color: "#8b5cf6" }
       ],
       extractData: (data: MeasurementData) => ({
-        leftOutput: data.systemic_flow_l_per_min,
-        rightOutput: data.pulmonary_flow_l_per_min
+        systemicFlow: data.systemic_flow_l_per_min,
+        pulmonaryFlow: data.pulmonary_flow_l_per_min
       })
     },
     {

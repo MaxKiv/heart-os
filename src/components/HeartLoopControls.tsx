@@ -7,8 +7,8 @@ import { Button } from './ui/button';
 interface LoopControlParams {
   systemic_mmHg_s_per_L: number;
   pulmonary_mmHg_s_per_L: number;
-  left_afterload_compliance_L_per_mmHg: number;
-  right_afterload_compliance_L_per_mmHg: number;
+  systemic_afterload_compliance_L_per_mmHg: number;
+  pulmonary_afterload_compliance_L_per_mmHg: number;
 }
 
 interface HeartControlParams {
@@ -25,8 +25,8 @@ export default function HeartLoopControls() {
   const [loopParams, setLoopParams] = useState<LoopControlParams>({
     systemic_mmHg_s_per_L: 120.0,
     pulmonary_mmHg_s_per_L: 20.0,
-    left_afterload_compliance_L_per_mmHg: 0.0015,
-    right_afterload_compliance_L_per_mmHg: 0.0040,
+    systemic_afterload_compliance_L_per_mmHg: 0.0015,
+    pulmonary_afterload_compliance_L_per_mmHg: 0.0040,
   });
 
   // State for heart control parameters
@@ -221,41 +221,41 @@ export default function HeartLoopControls() {
               />
             </div>
 
-            {/* Left Compliance */}
+            {/* Systemic Afterload Compliance */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <Label className="text-xs font-medium text-gray-700">Left Compliance</Label>
+                <Label className="text-xs font-medium text-gray-700">Systemic Afterload Compliance</Label>
                 <span className="text-sm font-bold text-blue-600">
-                  {(loopParams.left_afterload_compliance_L_per_mmHg * 1000).toFixed(1)} mL/mmHg
+                  {(loopParams.systemic_afterload_compliance_L_per_mmHg * 1000).toFixed(1)} mL/mmHg
                 </span>
               </div>
               <Slider
                 min={0.0005}
                 max={0.005}
                 step={0.0001}
-                value={[loopParams.left_afterload_compliance_L_per_mmHg]}
+                value={[loopParams.systemic_afterload_compliance_L_per_mmHg]}
                 onValueChange={(value) => 
-                  setLoopParams(prev => ({ ...prev, left_afterload_compliance_L_per_mmHg: value[0] }))
+                  setLoopParams(prev => ({ ...prev, systemic_afterload_compliance_L_per_mmHg: value[0] }))
                 }
                 className="w-full"
               />
             </div>
 
-            {/* Right Compliance */}
+            {/* Pulmonary Afterload Compliance */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <Label className="text-xs font-medium text-gray-700">Right Compliance</Label>
+                <Label className="text-xs font-medium text-gray-700">Pulmonary Afterload Compliance</Label>
                 <span className="text-sm font-bold text-blue-600">
-                  {(loopParams.right_afterload_compliance_L_per_mmHg * 1000).toFixed(1)} mL/mmHg
+                  {(loopParams.pulmonary_afterload_compliance_L_per_mmHg * 1000).toFixed(1)} mL/mmHg
                 </span>
               </div>
               <Slider
                 min={0.001}
                 max={0.01}
                 step={0.0001}
-                value={[loopParams.right_afterload_compliance_L_per_mmHg]}
+                value={[loopParams.pulmonary_afterload_compliance_L_per_mmHg]}
                 onValueChange={(value) => 
-                  setLoopParams(prev => ({ ...prev, right_afterload_compliance_L_per_mmHg: value[0] }))
+                  setLoopParams(prev => ({ ...prev, pulmonary_afterload_compliance_L_per_mmHg: value[0] }))
                 }
                 className="w-full"
               />
