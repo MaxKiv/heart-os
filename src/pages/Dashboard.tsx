@@ -50,7 +50,7 @@ export default function Dashboard() {
       <ExperimentControls />
       
       {/* Main Content Area */}
-      <div className="flex-1 p-4 overflow-y-auto">
+      <div className="flex-1 py-4 px-10 overflow-y-auto">
         <Tabs defaultValue="timeseries" className="w-full">
           <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="timeseries">Time Series</TabsTrigger>
@@ -66,11 +66,11 @@ export default function Dashboard() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               <VideoStream
                 title="Heart Stream"
-                streamUrl="http://localhost:8080/video/heart_camera"
+                streamUrl="http://localhost:8000/video/heart_camera"
               />
               <VideoStream
                 title="Loop Stream"
-                streamUrl="http://localhost:8080/video/setup_camera"
+                streamUrl="http://localhost:8000/video/setup_camera"
               />
             </div>
           </TabsContent>

@@ -53,8 +53,8 @@ export default function TimeSeriesPlots() {
       title: "Afterload Pressures",
       yAxisLabel: "Pressure (mmHg)",
       series: [
-        { key: "systemicAfterload", label: "Systemic Afterload", color: "#f97316" },
-        { key: "pulmonaryAfterload", label: "Pulmonary Afterload", color: "#06b6d4" }
+        { key: "systemicAfterload", label: "Systemic Afterload", color: "#ef4444" },
+        { key: "pulmonaryAfterload", label: "Pulmonary Afterload", color: "#3b82f6" }
       ],
       extractData: (data: MeasurementData) => ({
         systemicAfterload: data.systemic_afterload_pressure_mmhg,
@@ -65,8 +65,8 @@ export default function TimeSeriesPlots() {
       title: "Flows",
       yAxisLabel: "Flow (L/s)",
       series: [
-        { key: "systemicFlow", label: "Systemic Flow", color: "#10b981" },
-        { key: "pulmonaryFlow", label: "Pulmonary Flow", color: "#8b5cf6" }
+        { key: "systemicFlow", label: "Systemic Flow", color: "#ef4444" },
+        { key: "pulmonaryFlow", label: "Pulmonary Flow", color: "#3b82f6" }
       ],
       extractData: (data: MeasurementData) => ({
         systemicFlow: data.systemic_flow_l_per_min,
@@ -93,6 +93,8 @@ export default function TimeSeriesPlots() {
       }
       
       const measurementData: MeasurementData = await response.json();
+
+      console.log("measurementData", measurementData);
 
       const t_ns = measurementData.time;
       if (t0Ref.current === null || t_ns < t0Ref.current) {

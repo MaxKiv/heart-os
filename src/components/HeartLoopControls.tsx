@@ -269,11 +269,16 @@ export default function HeartLoopControls() {
         <div
           onClick={() => setIsOpen(true)}
           className="fixed left-0 top-1/2 transform -translate-y-1/2 bg-white shadow-lg border border-gray-200 rounded-r-lg cursor-pointer hover:shadow-xl transition-all duration-200 z-50 group"
-          style={{ width: '20px', height: '60px' }}
+          style={{ width: '32px', height: '200px' }}
           title="Open Heart Loop Controls"
         >
-          <div className="flex items-center justify-center h-full">
-            <ChevronRight className="h-5 w-5 text-gray-500 group-hover:text-gray-700" />
+          <div className="flex items-center justify-center h-full px-1">
+            <div className="flex items-center gap-1 transform -rotate-90">
+              <span className="text-[11px] font-semibold text-gray-600 group-hover:text-gray-800 text-center leading-tight whitespace-nowrap">
+                Heart / Loop Controls
+              </span>
+              <ChevronRight className="h-4 w-4 text-gray-500 group-hover:text-gray-700 transform rotate-90" />
+            </div>
           </div>
         </div>
       )}
