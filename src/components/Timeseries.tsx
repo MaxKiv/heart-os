@@ -28,11 +28,9 @@ interface ChartConfig {
 
 export default function TimeSeriesPlots() {
   const [chartData, setChartData] = useState<Record<string, ChartDataPoint[]>>({});
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
   const t0Ref = useRef<number | null>(null);
 
   const SERVER_URL = import.meta.env.VITE_SERVER_URL;
-  const POLL_INTERVAL = 100; // 100ms for smooth updates
   const MAX_DATA_POINTS = 200; // Keep last 200 points for performance
 
   // Define chart configurations
@@ -85,63 +83,60 @@ export default function TimeSeriesPlots() {
     }
   ];
 
-  const fetchMeasurements = async () => {
-    try {
-      const response = await fetch(`${SERVER_URL}/measurements`);
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-      }
-      
-      const measurementData: MeasurementData = await response.json();
-
-      console.log("measurementData", measurementData);
-
-      const t_ns = measurementData.time;
-      if (t0Ref.current === null || t_ns < t0Ref.current) {
-        t0Ref.current = t_ns;
-        setChartData({});
-      }
-
-      const t_rel_s = (t_ns - (t0Ref.current ?? t_ns)) / 1e9;
-
-      // Update data for all charts
-      setChartData(prev => {
-        const newChartData = { ...prev };
-
-        chartConfigs.forEach((config, index) => {
-          const chartKey = `chart-${index}`;
-          const extractedData = config.extractData(measurementData);
-          
-          const dataPoint: ChartDataPoint = {
-            time: t_rel_s,
-            ...extractedData
-          };
-
-          const existingData = newChartData[chartKey] || [];
-          const newData = [...existingData, dataPoint];
-          const trimmedData = newData.slice(-MAX_DATA_POINTS);
-          newChartData[chartKey] = trimmedData;
-        });
-
-        return newChartData;
-      });
-      
-    } catch (err) {
-      console.error('Failed to fetch measurements:', err);
-    }
-  };
-
   useEffect(() => {
-    // Initial fetch
-    fetchMeasurements();
-    
-    // Set up polling
-    intervalRef.current = setInterval(fetchMeasurements, POLL_INTERVAL);
-    
-    return () => {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
+    // Build WebSocket URL from the HTTP server URL
+    if (!SERVER_URL) {
+      console.error('SERVER_URL is not defined');
+      return;
+    }
+
+    const wsUrl = SERVER_URL.replace(/^http/, 'ws') + '/ws/measurements';
+    const ws = new WebSocket(wsUrl);
+
+    ws.onmessage = (event) => {
+      try {
+        const measurementData: MeasurementData = JSON.parse(event.data);
+
+        const t_ns = measurementData.time;
+        if (t0Ref.current === null || t_ns < t0Ref.current) {
+          t0Ref.current = t_ns;
+          setChartData({});
+        }
+
+        const t_rel_s = (t_ns - (t0Ref.current ?? t_ns)) / 1e9;
+
+        // Update data for all charts
+        setChartData((prev) => {
+          const newChartData = { ...prev };
+
+          chartConfigs.forEach((config, index) => {
+            const chartKey = `chart-${index}`;
+            const extractedData = config.extractData(measurementData);
+
+            const dataPoint: ChartDataPoint = {
+              time: t_rel_s,
+              ...extractedData,
+            };
+
+            const existingData = newChartData[chartKey] || [];
+            const newData = [...existingData, dataPoint];
+            const trimmedData = newData.slice(-MAX_DATA_POINTS);
+            newChartData[chartKey] = trimmedData;
+          });
+
+          return newChartData;
+        });
+      } catch (err) {
+        console.error('Failed to handle WebSocket measurement message:', err);
       }
+    };
+
+    ws.onerror = (err) => {
+      console.error('WebSocket error:', err);
+    };
+
+    return () => {
+      ws.close();
     };
   }, []);
 
