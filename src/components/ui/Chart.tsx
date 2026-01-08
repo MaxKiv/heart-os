@@ -59,12 +59,12 @@ export default function Chart({
             autosize: true,
             margin: { l: 50, r: 10, t: 10, b: 40 },
             xaxis: {
-              title: "Time (s)",
+              title: { text: "Time (s)" },
               range: [xMin, xMax],
               tickformat: ".1f",
             },
             yaxis: {
-              title: yAxisLabel,
+              title: { text: yAxisLabel },
               automargin: true,
             },
             legend: {
