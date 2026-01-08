@@ -1,9 +1,5 @@
-import { useConvexAuth } from "convex/react";
-import { useAuthActions } from "@convex-dev/auth/react";
-import { Button } from "@/components/ui/button";
-import { Authenticated, Unauthenticated } from "convex/react";
 import { Link } from "react-router-dom";
-import { HeartPulse, LogOut } from "lucide-react";
+import { HeartPulse } from "lucide-react";
 
 export default function Header() {
   return (
@@ -19,40 +15,7 @@ export default function Header() {
             Holland Hybrid Heart
           </span>
         </Link>
-
-        {/* Auth Buttons */}
-        <div className="hidden md:flex items-center space-x-4">
-          <Unauthenticated>
-            <Button variant="outline" asChild>
-              <Link to="/auth">Sign In</Link>
-            </Button>
-          </Unauthenticated>
-
-          <Authenticated>
-            <SignOutButton />
-          </Authenticated>
-        </div>
       </div>
     </header>
-  );
-}
-
-function SignOutButton() {
-  const { isAuthenticated } = useConvexAuth();
-  const { signOut } = useAuthActions();
-
-  return (
-    <>
-      {isAuthenticated && (
-        <Button
-          variant="outline"
-          className="flex items-center gap-1 text-sm text-red-600 hover:text-red-700"
-          onClick={() => void signOut()}
-        >
-          <LogOut className="w-4 h-4" />
-          Sign Out
-        </Button>
-      )}
-    </>
   );
 }

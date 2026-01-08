@@ -1,8 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import AuthLayout from "./layouts/AuthLayout";
 import PublicLayout from "./layouts/PublicLayout";
-import Auth from "./pages/Auth";
-import Reset from "./pages/Reset";
 import Dashboard from "./pages/Dashboard";
 
 function App() {
@@ -11,11 +8,6 @@ function App() {
       <Routes>
         <Route element={<PublicLayout />}>
           <Route path="/" element={<Dashboard />} />
-        </Route>
-
-        <Route element={<AuthLayout />}>
-          <Route path="/reset" element={<Reset />} />
-          <Route path="/auth" element={<Auth />} />
         </Route>
       </Routes>
     </Router>
