@@ -135,7 +135,7 @@ export default function HeartLoopControls() {
               <div className="flex items-center justify-between">
                 <Label className="text-xs font-medium text-gray-700">Pressure</Label>
                 <span className="text-sm font-bold text-red-600">
-                  {heartParams.pressure.toFixed(0)} mmHg
+                  {heartParams.pressure.toFixed(0)} milliBar
                 </span>
               </div>
               <Slider
