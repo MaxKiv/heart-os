@@ -1,0 +1,26 @@
+image: node:20-alpine
+
+definitions:
+  caches:
+    npm: ~/.npm
+
+pipelines:
+  default:
+    - step:
+        name: Build & Deploy to dist branch
+        caches:
+          - npm
+        script:
+          - apk add --no-cache git
+          - npm ci
+          - npm run build
+
+          - cd dist
+          - git init
+          - git checkout -b dist
+          - git add -A
+          - git config user.email "pipelines@bitbucket.org"
+          - git config user.name "Bitbucket Pipelines"
+          - git commit -m "Build from ${BITBUCKET_COMMIT:0:8}"
+          - git remote add origin "https://x-token-auth:${BB_AUTH_TOKEN}@bitbucket.org/${BITBUCKET_REPO_FULL_NAME}.git"
+          - git push -f origin dist
