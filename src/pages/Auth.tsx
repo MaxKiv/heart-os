@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useAuthActions } from "@convex-dev/auth/react";
 import { useNavigate } from "react-router-dom";
 import {
   Eye,
@@ -25,7 +24,6 @@ import clsx from "clsx";
 type Mode = "login" | "signup" | "research-code";
 
 export default function AuthPage() {
-  const { signIn } = useAuthActions();
   const navigate = useNavigate();
 
   const [mode, setMode] = useState<Mode>("login");
@@ -99,20 +97,8 @@ export default function AuthPage() {
                     return;
                   }
 
-                  // Handle login/signup
-                  const formData = new FormData(e.target as HTMLFormElement);
-                  formData.set("flow", mode === "login" ? "signIn" : "signUp");
-
-                  try {
-                    await signIn("password", formData);
-                    navigate("/");
-                  } catch (error: any) {
-                    setError(
-                      mode === "login"
-                        ? "Invalid email or password."
-                        : "An account with this email already exists.",
-                    );
-                  }
+                  // Handle login/signup (placeholder – no backend wired)
+                  navigate("/");
                 }}
               >
                 <div className="flex flex-col gap-6">
