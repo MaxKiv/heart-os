@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, Heart, Activity } from 'lucide-react';
 import { Button } from './ui/button';
 
 interface LoopControlParams {
+  enable: boolean;
   systemic_mmHg_s_per_L: number;
   pulmonary_mmHg_s_per_L: number;
   systemic_afterload_compliance_L_per_mmHg: number;
@@ -12,6 +13,7 @@ interface LoopControlParams {
 }
 
 interface HeartControlParams {
+  enable: boolean;
   heart_rate: number;
   pressure: number;
   systole_ratio: number;
@@ -23,6 +25,7 @@ export default function HeartLoopControls() {
 
   // State for loop control parameters
   const [loopParams, setLoopParams] = useState<LoopControlParams>({
+    enable: false,
     systemic_mmHg_s_per_L: 120.0,
     pulmonary_mmHg_s_per_L: 20.0,
     systemic_afterload_compliance_L_per_mmHg: 0.0015,
@@ -31,6 +34,7 @@ export default function HeartLoopControls() {
 
   // State for heart control parameters
   const [heartParams, setHeartParams] = useState<HeartControlParams>({
+    enable: false,
     heart_rate: 60.0,
     pressure: 100.0,
     systole_ratio: 3.0/7.0,
@@ -105,9 +109,26 @@ export default function HeartLoopControls() {
         <div className="p-4 space-y-6 overflow-y-auto h-full pb-20">
           {/* Heart Controls */}
           <div className="space-y-4">
-            <div className="flex items-center space-x-2">
-              <Heart className="h-4 w-4 text-red-600" />
-              <h3 className="text-sm font-medium text-red-600 uppercase tracking-wide">Heart</h3>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-2">
+                <Heart className="h-4 w-4 text-red-600" />
+                <h3 className="text-sm font-medium text-red-600 uppercase tracking-wide">Heart</h3>
+              </div>
+              <Button
+                variant={heartParams.enable ? "default" : "outline"}
+                size="sm"
+                onClick={() => {
+                  const updated = { ...heartParams, enable: !heartParams.enable };
+                  setHeartParams(updated);
+                  updateHeartControl(updated);
+                }}
+                className={heartParams.enable
+                  ? "bg-red-600 hover:bg-red-700 text-white text-xs"
+                  : "border-red-600 text-red-600 hover:bg-red-50 text-xs"
+                }
+              >
+                {heartParams.enable ? "Enabled" : "Enable"}
+              </Button>
             </div>
             
             {/* Heart Rate */}
@@ -176,9 +197,26 @@ export default function HeartLoopControls() {
 
           {/* Circulation Controls */}
           <div className="space-y-4">
-            <div className="flex items-center space-x-2">
-              <Activity className="h-4 w-4 text-blue-600" />
-              <h3 className="text-sm font-medium text-blue-600 uppercase tracking-wide">Loop</h3>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-2">
+                <Activity className="h-4 w-4 text-blue-600" />
+                <h3 className="text-sm font-medium text-blue-600 uppercase tracking-wide">Loop</h3>
+              </div>
+              <Button
+                variant={loopParams.enable ? "default" : "outline"}
+                size="sm"
+                onClick={() => {
+                  const updated = { ...loopParams, enable: !loopParams.enable };
+                  setLoopParams(updated);
+                  updateLoopControl(updated);
+                }}
+                className={loopParams.enable
+                  ? "bg-blue-600 hover:bg-blue-700 text-white text-xs"
+                  : "border-blue-600 text-blue-600 hover:bg-blue-50 text-xs"
+                }
+              >
+                {loopParams.enable ? "Enabled" : "Enable"}
+              </Button>
             </div>
             
             {/* Systemic Resistance */}
