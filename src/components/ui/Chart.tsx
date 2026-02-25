@@ -1,11 +1,7 @@
+import { useMemo } from "react";
 import Plot from "react-plotly.js";
-import type { Data } from "plotly.js";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "./card";
+import type { Data, Layout, Config } from "plotly.js";
+import { Card, CardContent, CardHeader, CardTitle } from "./card";
 
 export interface ChartDataPoint {
   time: number;
@@ -31,21 +27,65 @@ export default function Chart({
   data,
   series,
   yAxisLabel,
-  className = ""
+  className = "",
 }: ChartProps) {
+  // Assume time is monotonic increasing; avoid Math.min/max(...times) cost
+  const tFirst = data.length > 0 ? data[0].time : 0;
+  const tLast = data.length > 0 ? data[data.length - 1].time : 10;
 
-  const times = data.map((d) => d.time);
-  const xMin = times.length > 0 ? Math.min(...times) : 0;
-  const xMax = times.length > 0 ? Math.max(...times) : 10;
+  // Show a sliding window (keeps x-axis stable-ish and avoids heavy recompute)
+  const WINDOW_S = 10;
+  const xMin = Math.max(tFirst, tLast - WINDOW_S);
+  const xMax = Math.max(xMin + 0.001, tLast);
 
-  const traces: Data[] = series.map((s): Data => ({
-    x: data.map((d) => d.time),
-    y: data.map((d) => d[s.key]),
-    type: "scatter",
-    mode: "lines",
-    name: s.label,
-    line: { color: s.color, width: 2 },
-  }));
+  const traces: Data[] = useMemo(() => {
+    // Use scattergl for faster streaming line rendering
+    return series.map(
+      (s): Data => ({
+        x: data.map((d) => d.time),
+        y: data.map((d) => d[s.key]),
+        type: "scattergl",
+        mode: "lines",
+        name: s.label,
+        line: { color: s.color, width: 2 },
+        hoverinfo: "x+y+name",
+      })
+    );
+  }, [data, series]);
+
+  const layout: Partial<Layout> = useMemo(
+    () => ({
+      autosize: true,
+      margin: { l: 50, r: 10, t: 10, b: 40 },
+      xaxis: {
+        title: { text: "Time (s)" },
+        range: [xMin, xMax],
+        tickformat: ".1f",
+        fixedrange: true, // reduce interaction overhead; remove if you want zoom/pan
+      },
+      yaxis: {
+        title: { text: yAxisLabel },
+        automargin: true,
+        fixedrange: true, // reduce interaction overhead; remove if you want zoom/pan
+      },
+      legend: {
+        orientation: "h",
+        x: 0,
+        y: 1.1,
+      },
+    }),
+    [xMin, xMax, yAxisLabel]
+  );
+
+  const config: Partial<Config> = useMemo(
+    () => ({
+      displayModeBar: false,
+      responsive: true,
+      // keep hover enabled; if you want max performance, set staticPlot: true
+      // staticPlot: true,
+    }),
+    []
+  );
 
   return (
     <Card className={`h-full ${className}`}>
@@ -55,30 +95,10 @@ export default function Chart({
       <CardContent className="h-64">
         <Plot
           data={traces}
-          layout={{
-            autosize: true,
-            margin: { l: 50, r: 10, t: 10, b: 40 },
-            xaxis: {
-              title: { text: "Time (s)" },
-              range: [xMin, xMax],
-              tickformat: ".1f",
-            },
-            yaxis: {
-              title: { text: yAxisLabel },
-              automargin: true,
-            },
-            legend: {
-              orientation: "h",
-              x: 0,
-              y: 1.1,
-            },
-          }}
+          layout={layout}
           style={{ width: "100%", height: "100%" }}
           useResizeHandler
-          config={{
-            displayModeBar: false,
-            responsive: true,
-          }}
+          config={config}
         />
       </CardContent>
     </Card>
