@@ -36,7 +36,7 @@ export default function HeartLoopControls() {
   const [heartParams, setHeartParams] = useState<HeartControlParams>({
     enable: false,
     heart_rate: 60.0,
-    pressure: 100.0,
+    pressure: 0.0,
     systole_ratio: 3.0/7.0,
   });
 
