@@ -161,7 +161,7 @@ export default function HeartLoopControls() {
               </div>
               <Slider
                 min={0}
-                max={200}
+                max={2000}
                 step={1}
                 value={[heartParams.pressure]}
                 onValueChange={(value) => 
