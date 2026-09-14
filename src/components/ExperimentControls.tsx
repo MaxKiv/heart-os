@@ -84,9 +84,8 @@ export default function ExperimentControls() {
   return (
     <div className="relative">
       {/* Sidebar */}
-      <div className={`fixed right-0 top-16 h-[calc(100vh-4rem)] bg-white shadow-lg transition-transform duration-300 z-40 ${
-        isOpen ? 'translate-x-0' : 'translate-x-full'
-      }`} style={{ width: '380px' }}>
+      <div className={`fixed right-0 top-16 h-[calc(100vh-4rem)] bg-white shadow-lg transition-transform duration-300 z-40 ${isOpen ? 'translate-x-0' : 'translate-x-full'
+        }`} style={{ width: '380px' }}>
         {/* Sidebar Header */}
         <div className="p-4 border-b border-gray-200">
           <div className="flex items-center justify-between">
@@ -150,11 +149,10 @@ export default function ExperimentControls() {
             <Button
               onClick={toggleExperiment}
               disabled={isLoading || (!isExperimentRunning && !experimentData.name.trim())}
-              className={`w-full ${
-                isExperimentRunning 
-                  ? 'bg-red-600 hover:bg-red-700' 
-                  : 'bg-green-600 hover:bg-green-700'
-              }`}
+              className={`w-full ${isExperimentRunning
+                ? 'bg-red-600 hover:bg-red-700'
+                : 'bg-green-600 hover:bg-green-700'
+                }`}
             >
               {isExperimentRunning ? (
                 <>
@@ -193,7 +191,7 @@ export default function ExperimentControls() {
 
       {/* Overlay for mobile */}
       {isOpen && (
-        <div 
+        <div
           className="fixed inset-0 bg-black bg-opacity-25 z-30 lg:hidden"
           onClick={() => setIsOpen(false)}
         />
