@@ -15,8 +15,8 @@ interface ExperimentData {
   duration_seconds?: number;
 }
 
-export default function ExperimentStatus({ 
-  pollInterval = 1000 
+export default function ExperimentStatus({
+  pollInterval = 1000
 }: ExperimentStatusProps) {
   const [experimentData, setExperimentData] = useState<ExperimentData>({
     is_running: false
@@ -35,7 +35,7 @@ export default function ExperimentStatus({
             'Content-Type': 'application/json',
           },
         });
-        
+
         if (response.ok) {
           const data = await response.json();
           setExperimentData(data);
@@ -61,10 +61,10 @@ export default function ExperimentStatus({
 
   const formatDuration = (seconds?: number) => {
     if (!seconds) return '0s';
-    
+
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = Math.floor(seconds % 60);
-    
+
     if (minutes > 0) {
       return `${minutes}m ${remainingSeconds}s`;
     }
@@ -103,7 +103,7 @@ export default function ExperimentStatus({
             {config.text}
           </Badge>
         </div>
-        
+
         {experimentData.is_running && experimentData.experiment_name && (
           <div className="space-y-1">
             <div className="text-xs text-gray-600">
@@ -116,7 +116,7 @@ export default function ExperimentStatus({
             )}
           </div>
         )}
-        
+
         {!experimentData.is_running && !isLoading && (
           <div className="text-xs text-gray-500">
             No active experiment

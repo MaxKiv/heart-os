@@ -8,8 +8,8 @@ interface ConnectionStatusProps {
 
 type ConnectionState = 'connected' | 'disconnected';
 
-export default function ConnectionStatus({ 
-  pollInterval = 5000 
+export default function ConnectionStatus({
+  pollInterval = 5000
 }: ConnectionStatusProps) {
   const [status, setStatus] = useState<ConnectionState>('disconnected');
 
@@ -25,7 +25,7 @@ export default function ConnectionStatus({
             'Content-Type': 'application/json',
           },
         });
-        
+
         if (response.ok) {
           setStatus('connected');
         } else {

@@ -6,10 +6,10 @@ import { Button } from './ui/button';
 
 interface LoopControlParams {
   enable: boolean;
-  systemic_resistance: number;
-  pulmonary_resistance: number;
-  systemic_afterload_compliance: number;
-  pulmonary_afterload_compliance: number;
+  systemic_resistance_mmhg_s_per_l: number;
+  pulmonary_resistance_mmhg_s_per_l: number;
+  systemic_afterload_compliance_mbar: number;
+  pulmonary_afterload_compliance_mbar: number;
 }
 
 interface HeartControlParams {
@@ -26,10 +26,10 @@ export default function HeartLoopControls() {
   // State for loop control parameters
   const [loopParams, setLoopParams] = useState<LoopControlParams>({
     enable: false,
-    systemic_resistance: 120.0,
-    pulmonary_resistance: 20.0,
-    systemic_afterload_compliance: 0.0,
-    pulmonary_afterload_compliance: 0.0,
+    systemic_resistance_mmhg_s_per_l: 120.0,
+    pulmonary_resistance_mmhg_s_per_l: 20.0,
+    systemic_afterload_compliance_mbar: 0.0,
+    pulmonary_afterload_compliance_mbar: 0.0,
   });
 
   // State for heart control parameters
@@ -223,16 +223,16 @@ export default function HeartLoopControls() {
               <div className="flex items-center justify-between">
                 <Label className="text-xs font-medium text-gray-700">Systemic Resistance</Label>
                 <span className="text-sm font-bold text-blue-600">
-                  {loopParams.systemic_resistance.toFixed(0)} mmHg·s/L
+                  {loopParams.systemic_resistance_mmhg_s_per_l.toFixed(0)} mmHg·s/L
                 </span>
               </div>
               <Slider
                 min={50}
                 max={300}
                 step={1}
-                value={[loopParams.systemic_resistance]}
+                value={[loopParams.systemic_resistance_mmhg_s_per_l]}
                 onValueChange={(value) =>
-                  setLoopParams(prev => ({ ...prev, systemic_resistance: value[0] }))
+                  setLoopParams(prev => ({ ...prev, systemic_resistance_mmhg_s_per_l: value[0] }))
                 }
                 className="w-full"
               />
@@ -243,16 +243,16 @@ export default function HeartLoopControls() {
               <div className="flex items-center justify-between">
                 <Label className="text-xs font-medium text-gray-700">Pulmonary Resistance</Label>
                 <span className="text-sm font-bold text-blue-600">
-                  {loopParams.pulmonary_resistance.toFixed(0)} mmHg·s/L
+                  {loopParams.pulmonary_resistance_mmhg_s_per_l.toFixed(0)} mmHg·s/L
                 </span>
               </div>
               <Slider
                 min={5}
                 max={50}
                 step={0.5}
-                value={[loopParams.pulmonary_resistance]}
+                value={[loopParams.pulmonary_resistance_mmhg_s_per_l]}
                 onValueChange={(value) =>
-                  setLoopParams(prev => ({ ...prev, pulmonary_resistance: value[0] }))
+                  setLoopParams(prev => ({ ...prev, pulmonary_resistance_mmhg_s_per_l: value[0] }))
                 }
                 className="w-full"
               />
@@ -263,16 +263,16 @@ export default function HeartLoopControls() {
               <div className="flex items-center justify-between">
                 <Label className="text-xs font-medium text-gray-700">Systemic Afterload Compliance</Label>
                 <span className="text-sm font-bold text-blue-600">
-                  {(loopParams.systemic_afterload_compliance * 1000).toFixed(1)} mBar
+                  {(loopParams.systemic_afterload_compliance_mbar).toFixed(0)} mBar
                 </span>
               </div>
               <Slider
-                min={0.0}
-                max={1000.0}
-                step={1.0}
-                value={[loopParams.systemic_afterload_compliance]}
+                min={0}
+                max={1000}
+                step={1}
+                value={[loopParams.systemic_afterload_compliance_mbar]}
                 onValueChange={(value) =>
-                  setLoopParams(prev => ({ ...prev, systemic_afterload_compliance: value[0] }))
+                  setLoopParams(prev => ({ ...prev, systemic_afterload_compliance_mbar: value[0] }))
                 }
                 className="w-full"
               />
@@ -283,16 +283,16 @@ export default function HeartLoopControls() {
               <div className="flex items-center justify-between">
                 <Label className="text-xs font-medium text-gray-700">Pulmonary Afterload Compliance</Label>
                 <span className="text-sm font-bold text-blue-600">
-                  {(loopParams.pulmonary_afterload_compliance * 1000).toFixed(1)} mBar
+                  {(loopParams.pulmonary_afterload_compliance_mbar).toFixed(0)} mBar
                 </span>
               </div>
               <Slider
-                min={0.0}
-                max={1000.0}
-                step={1.0}
-                value={[loopParams.pulmonary_afterload_compliance]}
+                min={0}
+                max={1000}
+                step={1}
+                value={[loopParams.pulmonary_afterload_compliance_mbar]}
                 onValueChange={(value) =>
-                  setLoopParams(prev => ({ ...prev, pulmonary_afterload_compliance: value[0] }))
+                  setLoopParams(prev => ({ ...prev, pulmonary_afterload_compliance_mbar: value[0] }))
                 }
                 className="w-full"
               />
@@ -306,12 +306,12 @@ export default function HeartLoopControls() {
         <div
           onClick={() => setIsOpen(true)}
           className="fixed left-0 top-1/2 transform -translate-y-1/2 bg-white shadow-lg border border-gray-200 rounded-r-lg cursor-pointer hover:shadow-xl transition-all duration-200 z-50 group"
-          style={{ width: '32px', height: '200px' }}
+          style={{ width: '64px', height: '200px' }}
           title="Open Heart Loop Controls"
         >
           <div className="flex items-center justify-center h-full px-1">
             <div className="flex items-center gap-1 transform -rotate-90">
-              <span className="text-[11px] font-semibold text-gray-600 group-hover:text-gray-800 text-center leading-tight whitespace-nowrap">
+              <span className="text-[16px] font-bold text-gray-600 group-hover:text-gray-800 text-center leading-tight whitespace-nowrap">
                 Heart / Loop Controls
               </span>
               <ChevronRight className="h-4 w-4 text-gray-500 group-hover:text-gray-700 transform rotate-90" />

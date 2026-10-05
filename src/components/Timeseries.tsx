@@ -1,20 +1,56 @@
 import { useState, useEffect, useRef } from "react";
 import Chart, { ChartDataPoint, DataSeries } from "./ui/Chart";
 
+// #[derive(Debug, Clone, Serialize)]
+// pub struct Report {
+//     // Sensor data
+//     pulmonary_preload_pressure_mmhg: f32,
+//     systemic_preload_pressure_mmhg: f32,
+//     pulmonary_afterload_pressure_mmhg: f32,
+//     systemic_afterload_pressure_mmhg: f32,
+//     systemic_flow_l_per_min: f32,
+//     pulmonary_flow_l_per_min: f32,
+//     systemic_compliance_actual_pressure_mbar: f32,
+//     pulmonary_compliance_actual_pressure_mbar: f32,
+//
+//     // Heart controller
+//     heart_controller_enable: bool,
+//     heart_rate: Option<f32>,
+//     pressure_mbar: Option<f32>,
+//     systole_ratio: Option<f32>,
+//
+//     // Mockloop controller
+//     mockloop_controller_enable: bool,
+//     systemic_resistance: Option<f32>,
+//     pulmonary_resistance: Option<f32>,
+//     systemic_compliance_mbar: Option<f32>,
+//     pulmonary_compliance_mbar: Option<f32>,
+//
+//     // Metadata
+//     time: i64,
+//     experiment_id: String,
+//     experiment_name: String,
+//     experiment_description: String,
+// }
+
 interface MeasurementData {
+  pulmonary_preload_pressure_mmhg: number;
   systemic_preload_pressure_mmhg: number;
   pulmonary_afterload_pressure_mmhg: number;
   systemic_afterload_pressure_mmhg: number;
-  pulmonary_preload_pressure_mmhg: number;
   systemic_flow_l_per_min: number;
   pulmonary_flow_l_per_min: number;
+  heart_actual_pressure_mbar: number;
+  systemic_compliance_actual_pressure_mbar: number;
+  pulmonary_compliance_actual_pressure_mbar: number;
+  heart_controller_enable: boolean,
   heart_rate: number;
-  pressure: number;
+  pressure_mbar: number;
   systole_ratio: number;
   systemic_resistance: number;
   pulmonary_resistance: number;
-  systemic_afterload_compliance: number;
-  pulmonary_afterload_compliance: number;
+  systemic_compliance_mbar: number;
+  pulmonary_compliance_mbar: number;
   time: number; // ns
 }
 
@@ -69,7 +105,7 @@ export default function TimeSeriesPlots() {
 
   const SERVER_URL = import.meta.env.VITE_SERVER_URL as string | undefined;
   const MAX_DATA_POINTS = 200; // last N points per chart
-  const UI_FPS = 20; // redraw charts at 20Hz (instead of 100Hz)
+  const UI_FPS = 10; // redraw charts at 20Hz (instead of 100Hz)
 
   const chartConfigs: ChartConfig[] = [
     {
@@ -126,6 +162,43 @@ export default function TimeSeriesPlots() {
       series: [{ key: "output", label: "Cardiac Output", color: "#da4646ff" }],
       extractData: (data) => ({
         output: data.systemic_flow_l_per_min + data.pulmonary_flow_l_per_min,
+      }),
+    },
+    {
+      title: "Systemic Compliance",
+      yAxisLabel: "Pressure (millibar)",
+      series: [
+        { key: "systemicComplianceSetpoint", label: "Systemic Compliance Setpoint", color: "#ef4444" },
+        { key: "systemicComplianceActual", label: "Actual Systemic Compliance", color: "#3b82f6" },
+      ],
+      extractData: (data) => ({
+        systemicComplianceSetpoint: data.systemic_compliance_mbar,
+        systemicComplianceActual: data.systemic_compliance_actual_pressure_mbar,
+      }),
+    },
+    {
+      title: "Pulmonary Compliance",
+      yAxisLabel: "Pressure (millibar)",
+      series: [
+        { key: "pulmonaryComplianceSetpoint", label: "Pulmonary Compliance Setpoint", color: "#ef4444" },
+        { key: "pulmonaryComplianceActual", label: "Actual Pulmonary Compliance", color: "#3b82f6" },
+      ],
+      extractData: (data) => ({
+        pulmonaryComplianceSetpoint: data.pulmonary_compliance_mbar,
+        pulmonaryComplianceActual: data.pulmonary_compliance_actual_pressure_mbar,
+      }),
+    },
+    {
+      title: "Heart Pressure",
+      yAxisLabel: "Pressure (millibar)",
+      series: [
+        { key: "HeartPressureSetpoint", label: "Heart Pressure Setpoint", color: "#ef4444" },
+        { key: "HeartPressureActual", label: "Actual Heart Pressure", color: "#3b82f6" },
+      ],
+      extractData: (data) => ({
+        HeartPressureSetpoint: data.pressure_mbar,
+        HeartPressureActual: data.heart_actual_pressure_mbar,
+
       }),
     },
   ];

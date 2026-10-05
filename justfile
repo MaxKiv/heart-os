@@ -10,6 +10,9 @@ copy:
 
 deploy:
     systemctl stop nginx.service
-    build
-    copy
+    just --justfile {{ justfile() }} build
+    just --justfile {{ justfile() }} copy
     systemctl start nginx.service
+
+copy-heart-os:
+    rsync -av --exclude 'node_modules' --exclude '.git' --exclude '.direnv' ./ root@192.168.0.4:/root/heart_os

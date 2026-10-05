@@ -175,12 +175,12 @@ export default function ExperimentControls() {
         <div
           onClick={() => setIsOpen(true)}
           className="fixed right-0 top-1/2 transform -translate-y-1/2 bg-white shadow-lg border border-gray-200 rounded-l-lg cursor-pointer hover:shadow-xl transition-all duration-200 z-50 group"
-          style={{ width: '32px', height: '200px' }}
+          style={{ width: '64px', height: '200px' }}
           title="Open Experiment Controls"
         >
           <div className="flex items-center justify-center h-full px-1">
             <div className="flex items-center gap-1 transform -rotate-90">
-              <span className="text-[11px] font-semibold text-gray-600 group-hover:text-gray-800 text-center leading-tight whitespace-nowrap">
+              <span className="text-[16px] font-bold text-gray-600 group-hover:text-gray-800 text-center leading-tight whitespace-nowrap">
                 Experiment Controls
               </span>
               <ChevronLeft className="h-4 w-4 text-gray-500 group-hover:text-gray-700 transform rotate-90" />

@@ -37,7 +37,7 @@ Expects a server at `VITE_SERVER_URL` exposing:
 
 ```bash
 npm install
-echo "VITE_SERVER_URL=http://localhost:8000" > .env
+echo "VITE_SERVER_URL=http://localhost:8000" > .env.development.local
 npm run dev
 ```
 
