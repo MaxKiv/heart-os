@@ -105,7 +105,7 @@ export default function TimeSeriesPlots() {
 
   const SERVER_URL = import.meta.env.VITE_SERVER_URL as string | undefined;
   const MAX_DATA_POINTS = 200; // last N points per chart
-  const UI_FPS = 10; // redraw charts at 20Hz (instead of 100Hz)
+  const UI_FPS = 30; // redraw charts at 20Hz (instead of 100Hz)
 
   const chartConfigs: ChartConfig[] = [
     {
