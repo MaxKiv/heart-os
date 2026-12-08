@@ -24,6 +24,11 @@
           pname = "heart-os";
           version = "0.1.0";
           src = ./.;
+          VITE_SERVER_URL = "http://100.70.240.94:8000";
+
+          preBuild = ''
+            echo "VITE_SERVER_URL=$VITE_SERVER_URL" > .env
+          '';
           # Generate this hash with: nix run nixpkgs#prefetch-npm-deps -- package-lock.json
           npmDepsHash = "sha256-+nFwhqYfIrWvv69SpDanCqWSbAPLnU3zi61o1vXetFA=";
           # Vite outputs to dist/ by default

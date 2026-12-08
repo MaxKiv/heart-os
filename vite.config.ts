@@ -15,7 +15,8 @@ export default defineConfig({
     host: '0.0.0.0',       // listen on all addresses
     port: 5173,            // (optional) force port
     allowedHosts: [
-      '6040d85568f5.ngrok-free.app' // your ngrok URL
-    ]
+      '6040d85568f5.ngrok-free.app', // your ngrok URL
+    ],
+    cors: false,
   }
 });
