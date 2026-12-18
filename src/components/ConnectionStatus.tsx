@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Badge } from "./ui/badge";
+import { apiUrl } from "../lib/api";
 
 interface ConnectionStatusProps {
   serverUrl?: string;
@@ -13,13 +14,10 @@ export default function ConnectionStatus({
 }: ConnectionStatusProps) {
   const [status, setStatus] = useState<ConnectionState>('disconnected');
 
-  // API base URL
-  const SERVER_URL = import.meta.env.VITE_SERVER_URL;
-
   useEffect(() => {
     const checkConnection = async () => {
       try {
-        const response = await fetch(`${SERVER_URL}/heartbeat`, {
+        const response = await fetch(apiUrl("/heartbeat"), {
           method: 'GET',
           headers: {
             'Content-Type': 'application/json',

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Badge } from "./ui/badge";
+import { apiUrl } from "../lib/api";
 
 interface ExperimentStatusProps {
   pollInterval?: number;
@@ -23,13 +24,10 @@ export default function ExperimentStatus({
   });
   const [isLoading, setIsLoading] = useState(true);
 
-  // API base URL
-  const SERVER_URL = import.meta.env.VITE_SERVER_URL;
-
   useEffect(() => {
     const checkExperimentStatus = async () => {
       try {
-        const response = await fetch(`${SERVER_URL}/experiment/status`, {
+        const response = await fetch(apiUrl("/experiment/status"), {
           method: 'GET',
           headers: {
             'Content-Type': 'application/json',
@@ -57,7 +55,7 @@ export default function ExperimentStatus({
     const interval = setInterval(checkExperimentStatus, pollInterval);
 
     return () => clearInterval(interval);
-  }, [pollInterval, SERVER_URL]);
+  }, [pollInterval]);
 
   const formatDuration = (seconds?: number) => {
     if (!seconds) return '0s';

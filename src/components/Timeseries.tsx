@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import Chart, { ChartDataPoint, DataSeries } from "./ui/Chart";
+import { websocketUrl } from "../lib/api";
 
 // #[derive(Debug, Clone, Serialize)]
 // pub struct Report {
@@ -103,7 +104,6 @@ export default function TimeSeriesPlots() {
   const pendingRef = useRef<MeasurementData[]>([]);
   const buffersRef = useRef<Record<string, RingBuffer<ChartDataPoint>>>({});
 
-  const SERVER_URL = import.meta.env.VITE_SERVER_URL as string | undefined;
   const MAX_DATA_POINTS = 200; // last N points per chart
   const UI_FPS = 30; // redraw charts at 20Hz (instead of 100Hz)
 
@@ -224,34 +224,42 @@ export default function TimeSeriesPlots() {
   };
 
   useEffect(() => {
-    if (!SERVER_URL) {
-      console.error("SERVER_URL is not defined");
-      return;
-    }
-
     ensureBuffers();
 
-    const wsUrl = SERVER_URL.replace(/^http/, "ws") + "/ws/measurements";
-    const ws = new WebSocket(wsUrl);
+    let ws: WebSocket | null = null;
+    let reconnectTimer: number | null = null;
+    let disposed = false;
 
-    ws.onmessage = (event) => {
-      try {
-        const measurementData: MeasurementData = JSON.parse(event.data);
+    const connect = () => {
+      if (disposed) return;
 
-        const t_ns = measurementData.time;
-        if (t0Ref.current === null || t_ns < t0Ref.current) {
-          hardReset(t_ns);
+      ws = new WebSocket(websocketUrl("/ws/measurements"));
+
+      ws.onmessage = (event) => {
+        try {
+          const measurementData: MeasurementData = JSON.parse(event.data);
+
+          const t_ns = measurementData.time;
+          if (t0Ref.current === null || t_ns < t0Ref.current) {
+            hardReset(t_ns);
+          }
+
+          // Buffer samples; do NOT setState here
+          pendingRef.current.push(measurementData);
+        } catch (err) {
+          console.error("Failed to handle WebSocket measurement message:", err);
         }
+      };
 
-        // Buffer samples; do NOT setState here
-        pendingRef.current.push(measurementData);
-      } catch (err) {
-        console.error("Failed to handle WebSocket measurement message:", err);
-      }
-    };
+      ws.onerror = (err) => {
+        console.error("WebSocket error:", err);
+      };
 
-    ws.onerror = (err) => {
-      console.error("WebSocket error:", err);
+      ws.onclose = () => {
+        if (!disposed) {
+          reconnectTimer = window.setTimeout(connect, 2000);
+        }
+      };
     };
 
     // UI update loop (batch + throttle)
@@ -291,9 +299,13 @@ export default function TimeSeriesPlots() {
       setChartData(next);
     }, intervalMs);
 
+    connect();
+
     return () => {
+      disposed = true;
+      if (reconnectTimer !== null) window.clearTimeout(reconnectTimer);
       window.clearInterval(timer);
-      ws.close();
+      ws?.close();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

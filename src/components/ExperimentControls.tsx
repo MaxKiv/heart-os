@@ -3,6 +3,7 @@ import { Label } from './ui/label';
 import { Input } from './ui/input';
 import { Button } from './ui/button';
 import { Play, Square, FlaskConical, ChevronLeft, ChevronRight } from 'lucide-react';
+import { apiUrl } from '../lib/api';
 
 interface ExperimentData {
   name: string;
@@ -23,16 +24,13 @@ export default function ExperimentControls() {
   const [isLoading, setIsLoading] = useState(false);
   const [isExperimentRunning, setIsExperimentRunning] = useState(false);
 
-  // API base URL
-  const SERVER_URL = import.meta.env.VITE_SERVER_URL;
-
   // Combined start/stop experiment function
   const toggleExperiment = useCallback(async () => {
     if (isExperimentRunning) {
       // Stop experiment
       setIsLoading(true);
       try {
-        const response = await fetch(`${SERVER_URL}/experiment/stop`, {
+        const response = await fetch(apiUrl('/experiment/stop'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
         });
@@ -56,7 +54,7 @@ export default function ExperimentControls() {
 
       setIsLoading(true);
       try {
-        const response = await fetch(`${SERVER_URL}/experiment/start`, {
+        const response = await fetch(apiUrl('/experiment/start'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -79,7 +77,7 @@ export default function ExperimentControls() {
         setIsLoading(false);
       }
     }
-  }, [isExperimentRunning, experimentData, SERVER_URL]);
+  }, [isExperimentRunning, experimentData]);
 
   return (
     <div className="relative">

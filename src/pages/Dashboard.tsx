@@ -6,6 +6,7 @@ import ExperimentStatus from "../components/ExperimentStatus";
 import TimeSeriesPlots from "../components/Timeseries";
 import VideoStream from "../components/ui/Video";
 import ExperimentManager from "../components/ExperimentManager";
+import { apiUrl } from "../lib/api";
 
 export default function Dashboard() {
   return (
@@ -31,11 +32,11 @@ export default function Dashboard() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               <VideoStream
                 title="Heart Stream"
-                streamUrl="http://localhost:8000/video/heart_camera"
+                streamUrl={apiUrl("/video/heart_camera")}
               />
               <VideoStream
                 title="Loop Stream"
-                streamUrl="http://localhost:8000/video/setup_camera"
+                streamUrl={apiUrl("/video/setup_camera")}
               />
             </div>
           </TabsContent>

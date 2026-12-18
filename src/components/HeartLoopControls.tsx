@@ -3,6 +3,7 @@ import { Label } from './ui/label';
 import { Slider } from './ui/slider';
 import { ChevronLeft, ChevronRight, Heart, Activity } from 'lucide-react';
 import { Button } from './ui/button';
+import { apiUrl } from '../lib/api';
 
 interface LoopControlParams {
   enable: boolean;
@@ -40,13 +41,10 @@ export default function HeartLoopControls() {
     systole_ratio: 3.0 / 7.0,
   });
 
-  // API base URL
-  const SERVER_URL = import.meta.env.VITE_SERVER_URL;
-
   // Send loop control parameters
   const updateLoopControl = useCallback(async (params: LoopControlParams) => {
     try {
-      const response = await fetch(`${SERVER_URL}/control/loop`, {
+      const response = await fetch(apiUrl('/control/loop'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(params),
@@ -61,7 +59,7 @@ export default function HeartLoopControls() {
   // Send heart control parameters
   const updateHeartControl = useCallback(async (params: HeartControlParams) => {
     try {
-      const response = await fetch(`${SERVER_URL}/control/heart`, {
+      const response = await fetch(apiUrl('/control/heart'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(params),
@@ -150,7 +148,7 @@ export default function HeartLoopControls() {
               />
             </div>
 
-            {/* Pressure */}
+            {/* Heart Pressure */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <Label className="text-xs font-medium text-gray-700">Pressure</Label>
@@ -160,7 +158,7 @@ export default function HeartLoopControls() {
               </div>
               <Slider
                 min={0}
-                max={1000}
+                max={500}
                 step={1}
                 value={[heartParams.pressure]}
                 onValueChange={(value) =>
@@ -268,7 +266,7 @@ export default function HeartLoopControls() {
               </div>
               <Slider
                 min={0}
-                max={1000}
+                max={2000}
                 step={1}
                 value={[loopParams.systemic_afterload_compliance_mbar]}
                 onValueChange={(value) =>
@@ -288,7 +286,7 @@ export default function HeartLoopControls() {
               </div>
               <Slider
                 min={0}
-                max={1000}
+                max={2000}
                 step={1}
                 value={[loopParams.pulmonary_afterload_compliance_mbar]}
                 onValueChange={(value) =>

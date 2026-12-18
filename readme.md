@@ -21,7 +21,11 @@ Heart prototype, a pneumatic soft robotics artificial heart.
 
 ## Backend contract
 
-Expects a server at `VITE_SERVER_URL` exposing:
+All API calls are made to the same origin under `/api` (e.g. `/api/heartbeat`).
+In production nginx proxies `/api/` to the backend at `127.0.0.1:8000`; in
+development Vite proxies `/api` to `http://127.0.0.1:8000`.
+
+Expected backend endpoints (without the `/api` prefix):
 
 | Endpoint                                     | Method | Purpose             |
 | -------------------------------------------- | ------ | ------------------- |
@@ -37,9 +41,11 @@ Expects a server at `VITE_SERVER_URL` exposing:
 
 ```bash
 npm install
-echo "VITE_SERVER_URL=http://localhost:8000" > .env.development.local
 npm run dev
 ```
+
+The dev server listens on `0.0.0.0:5173` and proxies `/api` to the backend on
+`127.0.0.1:8000`.
 
 ## Build / deploy
 
